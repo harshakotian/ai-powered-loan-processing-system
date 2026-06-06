@@ -1,0 +1,95 @@
+name: Provision Infrastructure and Deploy Stack
+
+on:
+  workflow_dispatch: # Manual trigger
+  release:
+    types: [ published ]
+
+jobs:
+  terraform:
+    name: Terraform Provisioning
+    runs-on: ubuntu-latest
+    env:
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      ARM_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+    outputs:
+      backend_app_name: "api-lendwise-dev" # Derived or fetched from terraform outputs
+      static_web_name: "web-lendwise-dev"
+
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    - name: Setup Terraform
+      uses: hashicorp/setup-terraform@v3
+      with:
+        terraform_version: '1.7.0'
+
+    - name: Terraform Init
+      run: |
+        cd terraform
+        terraform init
+
+    - name: Terraform Format check
+      run: |
+        cd terraform
+        terraform fmt -check
+
+    - name: Terraform Plan
+      run: |
+        cd terraform
+        terraform plan -out=tfplan
+
+    # Uncomment when ready to deploy
+    # - name: Terraform Apply
+    #   run: |
+    #     cd terraform
+    #     terraform apply -auto-approve tfplan
+
+  deploy-backend:
+    name: Deploy Web API to Azure App Service
+    needs: terraform
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    - name: Setup .NET Core SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Publish Backend API Package
+      run: |
+        dotnet restore backend/LoanProcessing.sln
+        dotnet publish backend/src/LoanProcessing.WebApi/LoanProcessing.WebApi.csproj -c Release -o ./publish-api
+
+    # Deploy payload to Azure App Service using publish profile
+    # - name: Deploy to Azure Web App
+    #   uses: azure/webapps-deploy@v3
+    #   with:
+    #     app-name: ${{ needs.terraform.outputs.backend_app_name }}
+    #     publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+    #     package: ./publish-api
+
+  deploy-frontend:
+    name: Deploy React Client to Static Web App
+    needs: terraform
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    # Build and deploy static assets using Azure Static Web Apps deployment task
+    # - name: Deploy Static Web Assets
+    #   uses: Azure/static-web-apps-deploy@v1
+    #   with:
+    #     azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+    #     repo_token: ${{ secrets.GITHUB_TOKEN }}
+    #     action: "upload"
+    #     app_location: "/frontend"
+    #     output_location: "dist"

@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: lendwise-sql-db
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=YourPassword123!
+    volumes:
+      - mssql-data:/var/opt/mssql
+
+  api:
+    image: lendwise-api:latest
+    build:
+      context: ./backend
+      dockerfile: src/LoanProcessing.WebApi/Dockerfile
+    container_name: lendwise-web-api
+    ports:
+      - "5000:5000"
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=db,1433;Database=LendWiseDb;User Id=sa;Password=YourPassword123!;TrustServerCertificate=True;
+      - ServiceBus__UseMock=true
+      - AzureOpenAi__UseMock=true
+    depends_on:
+      - db
+
+volumes:
+  mssql-data:

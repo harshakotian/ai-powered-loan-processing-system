@@ -1,0 +1,28 @@
+# Tasks - AI-Powered Loan Processing System
+
+- [x] 1. Project Initialization & Structure Setup
+    - [x] Create folder structure for backend and frontend
+    - [x] Initialize .NET 8 Clean Architecture Solution & projects
+    - [x] Scaffold React TypeScript Frontend with Vite
+- [x] 2. Domain & Application Layers (.NET Backend)
+    - [x] Create domain entities & enums
+    - [x] Set up MediatR Commands/Queries for Customers and Loan Applications
+    - [x] Define interfaces for DbContext, ServiceBus, and OpenAI
+- [x] 3. Infrastructure & Web API (.NET Backend)
+    - [x] Implement EF Core DbContext & SQL Server connection configuration
+    - [x] Implement Azure OpenAI client & Local Mock Service
+    - [x] Implement Azure Service Bus client & Local Mock Background processor
+    - [x] Set up Web API Controllers & Middlewares
+- [x] 4. React + TS Frontend Client
+    - [x] Create CSS Design System (Aesthetic custom themes)
+    - [x] Build Application Wizard (Multi-step form) with File Upload simulation
+    - [x] Build Dashboard (interactive cards, charts, application statuses)
+    - [x] Build Loan Details & Interactive AI Assistant (Scoring panel + chatbot widget)
+- [x] 5. Infrastructure & DevOps Setup
+    - [x] Create Dockerfiles & docker-compose.yml for local SQL Server and services
+    - [x] Create Terraform configuration files for Azure resource provisioning
+    - [x] Set up GitHub Actions CI/CD workflows
+- [x] 6. End-to-End Verification & Walkthrough
+    - [x] Build and verify compilation
+    - [x] Run backend tests / mock simulation
+    - [x] Generate walk-through artifact showing completion

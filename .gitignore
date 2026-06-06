@@ -1,0 +1,35 @@
+# --- .NET/C# ---
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.dbmdl
+*.jfm
+
+# --- Node/React ---
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+
+# --- OS/IDE ---
+.idea/
+.vscode/
+Thumbs.db
+db.properties
+[Dd]esktop.ini
+.DS_Store
